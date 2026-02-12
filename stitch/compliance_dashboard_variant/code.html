@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Compliance Dashboard Variant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<!-- iOS Status Bar Spacer -->
+<div class="h-12 w-full bg-background-light dark:bg-background-dark sticky top-0 z-50"></div>
+<!-- Header -->
+<header class="px-6 py-4 flex items-center justify-between sticky top-12 z-50 bg-background-light/80 dark:bg-background-dark/80 ios-blur">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-icons text-xl">security</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight">Compliance</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">Legal &amp; Policy Feed</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-icons text-slate-600 dark:text-slate-300">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-background-light dark:border-background-dark"></span>
+</button>
+<div class="w-8 h-8 rounded-full border border-primary/30 p-0.5 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full" data-alt="Corporate professional portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADFIhQkZsP4OwJLj5KHXjQuNcKy5-rL0TRXQokDXRsCHKuXYXmLDBtNxpJZQPs72rdU9WCF7XY9hn1fSlisTJ5I7RY5NcEyEapxII--3Uvt-lciN6LGaE91Ca8cgBt_spNNqOlYtXamQpTw18dAqvjGZJ4cF27BAfUqpm6hGkYSZsH41utJex0nX5r1z3OXmP8Gy6Jh39JJkCRY0VUktGEjxwc3UV6qdjwKTtg8o21T4XN_F2BOTUb_8lLLjbSPFALz1UZHLxd8gI"/>
+</div>
+</div>
+</header>
+<main class="px-6 pb-32">
+<!-- Summary Dashboard Card -->
+<section class="mt-4 mb-8">
+<div class="bg-primary rounded-xl p-5 text-white shadow-xl shadow-primary/30 relative overflow-hidden">
+<!-- Abstract background pattern -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -left-10 -bottom-10 w-32 h-32 bg-black/10 rounded-full blur-2xl"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-xs text-blue-100 font-medium opacity-80 uppercase tracking-wide">Daily Health Score</p>
+<h2 class="text-4xl font-bold mt-1">94<span class="text-xl font-normal opacity-70">/100</span></h2>
+</div>
+<div class="bg-white/20 px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-md">
+                            +2.4% vs Yest
+                        </div>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-6 border-t border-white/10 pt-4">
+<div>
+<p class="text-[10px] text-blue-100 opacity-70 uppercase">Active Scans</p>
+<p class="font-bold">12</p>
+</div>
+<div>
+<p class="text-[10px] text-blue-100 opacity-70 uppercase">Resolved</p>
+<p class="font-bold">48</p>
+</div>
+<div>
+<p class="text-[10px] text-blue-100 opacity-70 uppercase">High Risk</p>
+<p class="font-bold text-red-200">2</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Search & Filters -->
+<div class="mb-6 space-y-4">
+<div class="relative">
+<span class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg bg-white dark:bg-slate-900 border-none shadow-sm focus:ring-2 focus:ring-primary text-sm dark:text-slate-200" placeholder="Search recent audits..." type="text"/>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="px-4 py-1.5 rounded-full bg-primary text-white text-xs font-semibold whitespace-nowrap">All Items</button>
+<button class="px-4 py-1.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 whitespace-nowrap">High Risk</button>
+<button class="px-4 py-1.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 whitespace-nowrap">Warning</button>
+<button class="px-4 py-1.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 whitespace-nowrap">Marketing</button>
+</div>
+</div>
+<!-- Activity Feed -->
+<div class="space-y-4">
+<div class="flex justify-between items-center mb-2">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Live Activity Feed</h3>
+<span class="material-icons text-slate-400 text-lg">tune</span>
+</div>
+<!-- Feed Item: High Risk -->
+<div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm hover:border-primary/30 transition-all duration-300">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500">
+<span class="material-icons">gavel</span>
+</div>
+<div>
+<h4 class="text-sm font-bold truncate max-w-[160px]">LLM-Customer-Bot v2</h4>
+<p class="text-[10px] text-slate-500 dark:text-slate-400">Policy: EU AI Act Framework</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-red-500/10 text-red-500 text-[10px] font-bold uppercase">High Risk</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-icons text-[14px] text-slate-400">schedule</span>
+<span class="text-[11px] text-slate-500">2 minutes ago</span>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+<p class="text-[11px] text-slate-500 flex items-center gap-1">
+<span class="material-icons text-[12px]">info</span> Bias detected in training data
+                    </p>
+<button class="text-primary text-[11px] font-bold flex items-center">
+                        Review <span class="material-icons text-xs">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Feed Item: Warning -->
+<div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500">
+<span class="material-icons">description</span>
+</div>
+<div>
+<h4 class="text-sm font-bold truncate max-w-[160px]">Sales-Auto-Emailer</h4>
+<p class="text-[10px] text-slate-500 dark:text-slate-400">Policy: Data Privacy (GDPR)</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 text-[10px] font-bold uppercase">Warning</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-icons text-[14px] text-slate-400">schedule</span>
+<span class="text-[11px] text-slate-500">14 minutes ago</span>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+<p class="text-[11px] text-slate-500 flex items-center gap-1">
+<span class="material-icons text-[12px]">info</span> Unclear data retention policy
+                    </p>
+<button class="text-primary text-[11px] font-bold flex items-center">
+                        Review <span class="material-icons text-xs">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Feed Item: Compliant -->
+<div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm opacity-90">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center text-green-500">
+<span class="material-icons">verified</span>
+</div>
+<div>
+<h4 class="text-sm font-bold truncate max-w-[160px]">Marketing-Copilot-Pro</h4>
+<p class="text-[10px] text-slate-500 dark:text-slate-400">Policy: Internal Ethics v4</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-green-500/10 text-green-500 text-[10px] font-bold uppercase">Compliant</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-icons text-[14px] text-slate-400">schedule</span>
+<span class="text-[11px] text-slate-500">1 hour ago</span>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+<p class="text-[11px] text-slate-500 flex items-center gap-1">
+<span class="material-icons text-[12px]">check_circle</span> All policies passed
+                    </p>
+<button class="text-slate-400 text-[11px] font-bold flex items-center">
+                        Details <span class="material-icons text-xs">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Feed Item: Pending -->
+<div class="bg-white dark:bg-slate-900/50 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center animate-pulse">
+<span class="material-icons text-slate-400">refresh</span>
+</div>
+<div class="flex-1">
+<div class="h-4 w-3/4 bg-slate-100 dark:bg-slate-800 rounded animate-pulse mb-2"></div>
+<div class="h-2 w-1/2 bg-slate-100 dark:bg-slate-800 rounded animate-pulse"></div>
+</div>
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400 text-[10px] font-bold uppercase">Scanning...</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Quick Action Button -->
+<div class="fixed bottom-8 left-0 right-0 px-6 flex justify-center z-[100]">
+<button class="bg-primary hover:bg-blue-700 text-white flex items-center gap-2 px-8 py-4 rounded-full shadow-2xl shadow-primary/40 active:scale-95 transition-transform duration-100">
+<span class="material-icons">add_circle</span>
+<span class="font-bold tracking-tight">START NEW SCAN</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 ios-blur border-t border-slate-200 dark:border-slate-800 h-20 px-6 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-icons">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-icons">list_alt</span>
+<span class="text-[10px] font-medium">History</span>
+</button>
+<div class="w-12 h-1 bg-transparent"></div> <!-- Spacer for FAB -->
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-icons">policy</span>
+<span class="text-[10px] font-medium">Policies</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-icons">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</nav>
+<!-- iOS Home Indicator Overlay -->
+<div class="fixed bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-300 dark:bg-slate-700 rounded-full z-[110]"></div>
+</body></html>

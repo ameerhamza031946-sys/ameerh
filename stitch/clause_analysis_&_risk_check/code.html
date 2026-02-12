@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clause Analysis &amp; Risk Check</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .clause-high-risk { background-color: rgba(239, 68, 68, 0.2); border-bottom: 2px solid #ef4444; }
+        .clause-med-risk { background-color: rgba(245, 158, 11, 0.2); border-bottom: 2px solid #f59e0b; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display">
+<!-- Header Navigation -->
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 text-primary transition-colors">
+<span class="material-icons">arrow_back_ios_new</span>
+</button>
+<div>
+<h1 class="text-sm font-bold truncate max-w-[180px]">MSA_Draft_v4.pdf</h1>
+<p class="text-[10px] text-primary flex items-center gap-1 uppercase tracking-wider font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                    AI Analysis Active
+                </p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="bg-red-500/10 border border-red-500/20 px-2 py-1 rounded flex items-center gap-1">
+<span class="text-[10px] font-bold text-red-500 uppercase">Risk</span>
+<span class="text-sm font-bold text-red-500">8.2</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 text-primary">
+<span class="material-icons">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area: Document View -->
+<main class="flex-1 overflow-y-auto px-6 py-6 custom-scrollbar pb-80">
+<article class="prose prose-sm dark:prose-invert max-w-none">
+<h2 class="text-lg font-bold mb-4">Master Services Agreement</h2>
+<p class="text-slate-400 text-xs mb-6 uppercase tracking-widest">Section 4: Limitation of Liability</p>
+<p class="leading-relaxed mb-4">
+                4.1. The Service Provider shall provide services with reasonable care and skill. However, notwithstanding anything to the contrary in this Agreement, the total aggregate liability of the Service Provider under or in connection with this Agreement, whether in contract, tort (including negligence), or otherwise, 
+                <span class="clause-high-risk px-1 py-0.5 rounded-sm cursor-pointer">shall be limited to the total fees paid by the Client in the three (3) months preceding the event giving rise to the claim.</span>
+</p>
+<p class="leading-relaxed mb-4">
+                4.2. In no event shall the Service Provider be liable for any indirect, incidental, special, or consequential damages, including but not limited to loss of profits, revenue, or data, even if advised of the possibility of such damages.
+            </p>
+<p class="leading-relaxed mb-4">
+                4.3. <span class="clause-med-risk px-1 py-0.5 rounded-sm cursor-pointer">The Client agrees to indemnify and hold harmless the Service Provider against all claims arising from third-party usage</span> of the deliverables provided under this statement of work without prior written consent.
+            </p>
+<p class="leading-relaxed mb-4">
+                4.4. This limitation of liability shall survive the termination or expiration of this Agreement for any reason whatsoever.
+            </p>
+<p class="leading-relaxed">
+                4.5. The parties acknowledge that the pricing of the Services reflects the allocation of risk set forth in this Section 4.
+            </p>
+</article>
+</main>
+<!-- AI Analysis Panel (Layered Bottom Sheet) -->
+<section class="fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-[#1a2235] border-t border-primary/20 rounded-t-xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)] max-h-[85vh] overflow-y-auto custom-scrollbar">
+<!-- Handle -->
+<div class="w-12 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto my-3"></div>
+<div class="px-5 pb-8">
+<!-- Summary Header -->
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">AI Analysis Detail</h3>
+<p class="text-xs text-slate-500">Selected: Clause 4.1 - Liability Cap</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-slate-200 dark:text-slate-800" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-red-500" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="45" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-sm font-bold text-red-500">8.2</span>
+</div>
+</div>
+<!-- Risk Cards -->
+<div class="space-y-4">
+<!-- Violation Section -->
+<div class="bg-red-500/5 border border-red-500/20 rounded-xl p-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-icons text-red-500 text-lg">warning</span>
+<h4 class="text-sm font-bold text-red-500 uppercase tracking-tight">Critical Violation</h4>
+</div>
+<p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        The current 3-month liability cap is considered "unreasonably restrictive" under standard commercial benchmarks and may be unenforceable in several jurisdictions.
+                    </p>
+<div class="mt-3 pt-3 border-t border-red-500/10 flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-xs font-medium text-primary">
+<span class="material-icons text-sm">menu_book</span>
+<span>Citation: CC Clause Guide 2023</span>
+</div>
+<span class="material-icons text-primary text-sm">open_in_new</span>
+</div>
+</div>
+<!-- Compliant Alternative -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-4">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-icons text-primary text-lg">auto_fix_high</span>
+<h4 class="text-sm font-bold text-primary uppercase tracking-tight">Recommended Alternative</h4>
+</div>
+<button class="bg-primary text-white text-[10px] px-2 py-1 rounded font-bold uppercase">Apply</button>
+</div>
+<div class="bg-white dark:bg-background-dark/50 border border-primary/10 rounded p-3 text-sm italic text-slate-600 dark:text-slate-400">
+                        "...shall be limited to the total fees paid by the Client in the twelve (12) months preceding the event, or $500,000, whichever is greater."
+                    </div>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-all">
+<span class="material-icons text-sm">content_copy</span>
+                            Copy Clause
+                        </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-primary/30 text-primary text-sm font-bold hover:bg-primary/10 transition-all">
+<span class="material-icons text-sm">edit</span>
+                            Edit Manual
+                        </button>
+</div>
+</div>
+<!-- Benchmarking/Insights -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-slate-100 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+<p class="text-[10px] text-slate-500 uppercase font-bold mb-1">Market Standard</p>
+<p class="text-sm font-bold">12 Months</p>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+<p class="text-[10px] text-slate-500 uppercase font-bold mb-1">Risk Exposure</p>
+<p class="text-sm font-bold text-red-500">High</p>
+</div>
+</div>
+</div>
+<!-- Footer Actions inside Panel -->
+<div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3">
+<button class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+<span class="material-icons">share</span>
+</button>
+<button class="flex-1 h-12 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold flex items-center justify-center gap-2">
+<span class="material-icons">file_download</span>
+                    Full Risk Report
+                </button>
+</div>
+</div>
+</section>
+<!-- Floating Quick Actions -->
+<div class="fixed bottom-6 right-6 z-50 pointer-events-none">
+<button class="pointer-events-auto w-14 h-14 bg-primary text-white rounded-full shadow-lg shadow-primary/40 flex items-center justify-center transform active:scale-95 transition-transform">
+<span class="material-icons text-3xl">psychology</span>
+</button>
+</div>
+<!-- Background Decoration -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 opacity-20 overflow-hidden">
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/20 rounded-full blur-[100px]"></div>
+<div class="absolute top-1/2 -left-24 w-64 h-64 bg-primary/10 rounded-full blur-[80px]"></div>
+</div>
+</body></html>
